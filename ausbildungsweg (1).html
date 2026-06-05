@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ausbildungsweg DRK Bergwacht Zollernalb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     MOBILE-FIRST: Basis = Smartphone, danach Aufstockung
+     ========================================================= */
+  :root{
+    --gruen:#00784b;--gruen-hell:#e6f1ec;--gruen-mid:#cfe3da;
+    --orange:#f59100;--orange-hell:#fdf0db;--orange-mid:#fbe1bb;
+    --rot:#e60005;--grau:#b2b2b2;--grau-hell:#f4f4f4;--grau-text:#5a5a5a;
+    --schwarz:#1a1a1a;--weiss:#ffffff;--radius:14px;
+    --schatten:0 2px 12px rgba(0,0,0,0.06);--schatten-hover:0 6px 22px rgba(0,0,0,0.10);
+    --space:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Helvetica Neue",Arial,sans-serif;color:var(--schwarz);
+    background:var(--weiss);line-height:1.55;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:"Merriweather",Georgia,serif;}
+
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:20px 16px 64px;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:var(--radius);
+    background:var(--gruen);color:var(--weiss);padding:28px 22px;margin-bottom:18px;}
+  .hero .inner{position:relative;z-index:1;}
+  .hero .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .hero h1{font-size:1.5rem;font-weight:700;margin:8px 0 12px;line-height:1.25;}
+  .hero p{max-width:660px;font-size:.95rem;opacity:.95;}
+
+  /* ---------- Legende ---------- */
+  .legende{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+  .leg{display:flex;align-items:center;gap:8px;background:var(--grau-hell);
+    border-radius:30px;padding:7px 13px;font-size:.8rem;font-weight:500;}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;}
+  .dot.g{background:var(--gruen);}.dot.o{background:var(--orange);}
+  .dot.ort{background:var(--weiss);border:2px solid var(--gruen);}
+
+  /* ---------- Phasen ---------- */
+  .phase{margin-bottom:28px;}
+  .phase-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .phase-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gruen);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Merriweather",Georgia,serif;font-weight:700;font-size:1.05rem;}
+  .phase-num.za{background:var(--orange);font-size:.85rem;}
+  .phase-head h2{font-size:1.15rem;color:var(--gruen);font-weight:700;line-height:1.25;}
+  .phase-head h2.za{color:var(--orange);}
+  .phase-head .sub{font-size:.82rem;color:var(--grau-text);font-weight:400;
+    font-family:"Helvetica Neue",Arial,sans-serif;display:block;margin-top:3px;line-height:1.4;}
+
+  /* ---------- Karten-Raster (mobil = 1 Spalte) ---------- */
+  .cards{display:grid;gap:12px;grid-template-columns:1fr;}
+
+  .card{border:1px solid #e7e7e7;border-radius:var(--radius);background:#fff;
+    box-shadow:var(--schatten);overflow:hidden;align-self:start;}
+  .card.za{border-color:var(--orange-mid);background:linear-gradient(180deg,var(--orange-hell) 0%,#fff 60%);}
+
+  .card-btn{width:100%;text-align:left;border:none;background:none;cursor:pointer;
+    padding:15px 16px;display:flex;align-items:flex-start;gap:11px;font-family:inherit;}
+  .tag{display:inline-block;flex:none;font-size:.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 8px;border-radius:6px;white-space:nowrap;line-height:1.3;vertical-align:middle;}
+  .tag.land{background:var(--gruen-hell);color:var(--gruen);}
+  .tag.ort{background:#eef4f1;color:var(--gruen);border:1px dashed var(--gruen);}
+  .tag.za{background:var(--orange);color:#fff;}
+  .tag.querschnitt{background:#ecf3ff;color:#2455a4;}
+  .tag.rhs{background:#fff;color:var(--gruen);border:1px solid var(--gruen);}
+
+  .card-title{flex:1;min-width:0;}
+  .card-title .t{display:block;font-weight:700;font-size:.98rem;color:var(--schwarz);line-height:1.35;}
+  .card-title .meta{display:block;font-size:.8rem;color:var(--grau-text);margin-top:5px;line-height:1.45;}
+  .chev{flex:none;align-self:center;width:28px;height:28px;border-radius:50%;background:var(--grau-hell);display:flex;align-items:center;justify-content:center;color:var(--grau-text);transition:transform .25s,background .2s;}
+  .chev svg{width:15px;height:15px;}
+  .card.open .chev{transform:rotate(180deg);}
+
+  /* dynamische Hoehe per JS -> kein Clipping mehr */
+  .card-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .card-body-inner{padding:4px 16px 18px 16px;}
+  .card-body h4{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gruen);
+    margin:16px 0 7px;font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.4;}
+  .card-body-inner > h4:first-child{margin-top:6px;}
+  .card.za .card-body h4{color:var(--orange);}
+  .card-body ul{list-style:none;margin-bottom:2px;}
+  .card-body li{position:relative;padding-left:18px;font-size:.88rem;margin-bottom:7px;color:#333;line-height:1.5;}
+  .card-body li:last-child{margin-bottom:0;}
+  .card-body li::before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gruen);}
+  .card.za .card-body li::before{background:var(--orange);}
+  .info-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .pill{font-size:.76rem;background:var(--grau-hell);border-radius:8px;padding:6px 10px;color:#444;line-height:1.4;}
+  .pill b{color:var(--gruen);}
+  .pill.warn{background:var(--orange-hell);color:#8a5a00;}
+  .pill.warn b{color:#b56a00;}
+  .pill.jahr{background:var(--gruen-hell);color:var(--gruen);font-weight:600;}
+  .hinweis{display:flex;align-items:flex-start;gap:10px;background:var(--gruen-hell);border:1px solid var(--gruen-mid);border-radius:var(--radius);padding:13px 16px;margin:0 0 28px;font-size:.85rem;color:#2c4f41;line-height:1.5;}
+  .hinweis svg{flex:none;width:18px;height:18px;color:var(--gruen);margin-top:2px;}
+  .hinweis b{color:var(--gruen);}
+
+  /* ---------- Connector ---------- */
+  .flow{position:relative;display:flex;justify-content:center;padding:16px 0;}
+  .flow::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:2px;background:repeating-linear-gradient(var(--gruen-mid) 0 5px,transparent 5px 10px);}
+  .flow-dot{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--gruen-mid);box-shadow:var(--schatten);display:flex;align-items:center;justify-content:center;color:var(--gruen);}
+  .flow-dot svg{width:18px;height:18px;}
+  .parallel-label{text-align:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--grau);margin:0 0 14px;font-weight:600;}
+
+  /* ---------- Banner ---------- */
+  .banner{border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;}
+  .banner.za{background:var(--orange-hell);border:1px solid var(--orange-mid);}
+  .banner.gate{background:var(--gruen-hell);border:1px solid var(--gruen-mid);}
+  .banner .bh{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .banner .bh strong{font-family:"Merriweather",Georgia,serif;font-size:.98rem;line-height:1.35;}
+  .banner.za .bh strong{color:#b56a00;}
+  .banner.gate .bh strong{color:var(--gruen);}
+  .banner p{font-size:.88rem;line-height:1.55;}
+  .banner.za p{color:#5a4520;}
+  .banner.gate p{color:#2c4f41;}
+
+  /* ---------- Ziel (mobil: gestapelt) ---------- */
+  .ziel{border-radius:var(--radius);background:var(--gruen);color:#fff;padding:24px 22px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:relative;overflow:hidden;}
+  .ziel .badge{flex:none;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+  .ziel .ztext{position:relative;z-index:1;}
+  .ziel h2{font-size:1.25rem;margin-bottom:6px;}
+  .ziel p{opacity:.95;font-size:.9rem;max-width:660px;line-height:1.55;}
+
+  /* ---------- RHS ---------- */
+  .rhs{border:2px solid var(--gruen);border-radius:var(--radius);background:var(--gruen-hell);
+    padding:20px 20px;position:relative;overflow:hidden;}
+  .rhs .bh{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .rhs .bh .icn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gruen);display:flex;align-items:center;justify-content:center;}
+  .rhs h3{color:var(--gruen);font-size:1.1rem;line-height:1.3;margin-top:9px;}
+  .rhs p{font-size:.9rem;color:#2c4f41;line-height:1.55;}
+  .rhs .req{display:inline-block;margin-top:12px;font-size:.78rem;background:#fff;
+    border:1px solid var(--gruen-mid);border-radius:8px;padding:7px 12px;color:var(--gruen);font-weight:600;line-height:1.4;}
+
+  .footnote{margin-top:30px;padding-top:18px;border-top:1px solid #eee;font-size:.76rem;color:var(--grau-text);line-height:1.6;}
+  .footnote b{color:#444;}
+
+  /* =========================================================
+     TABLET ab 600px
+     ========================================================= */
+  @media (min-width:600px){
+    .wrap{padding:28px 22px 72px;}
+    .hero{padding:34px 30px;}
+    .hero h1{font-size:1.8rem;}
+    .hero p{font-size:1rem;}
+    .phase-num{width:42px;height:42px;font-size:1.15rem;}
+    .phase-num.za{font-size:.95rem;}
+    .phase-head h2{font-size:1.3rem;}
+    .ziel{flex-direction:row;align-items:center;gap:20px;padding:26px 30px;}
+    .ziel .badge{width:64px;height:64px;}
+    .ziel h2{font-size:1.4rem;}
+    .ziel p{font-size:.95rem;}
+    .cards.grid-2{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* =========================================================
+     DESKTOP ab 860px
+     ========================================================= */
+  @media (min-width:860px){
+    .wrap{padding:32px 24px 80px;}
+    .card-btn{padding:16px 18px;}
+    .card-body-inner{padding-left:18px;padding-right:18px;}
+    .cards.grid-3{grid-template-columns:repeat(3,1fr);}
+    .card-title .t{font-size:1.02rem;}
+  }
+  @media (hover:hover){
+    .card{transition:box-shadow .2s;}
+    .card:hover{box-shadow:var(--schatten-hover);}
+    .card-btn:hover .chev{background:var(--gruen-mid);color:var(--gruen);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="inner">
+      <div class="kicker">DRK Bergwacht Zollernalb</div>
+      <h1>Dein Weg zur aktiven Einsatzkraft</h1>
+      <p>Der komplette Ausbildungsweg im &Uuml;berblick &ndash; vom Einstieg bis zum gro&szlig;en Dienstabzeichen und dar&uuml;ber hinaus. Tippe auf eine Stufe, um Inhalte, Voraussetzungen und Details aufzuklappen.</p>
+    </div>
+  </div>
+
+  <div class="legende">
+    <div class="leg"><span class="dot g"></span> Verbindlich (APO W&uuml;rttemberg)</div>
+    <div class="leg"><span class="dot ort"></span> Ausbildung auf Ortsebene</div>
+    <div class="leg"><span class="dot o"></span> Zusatzweg Zollernalb (ZA)</div>
+  </div>
+
+  <div class="hinweis">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Alle Pr&uuml;fungen auf <b>Landesebene</b> werden nur <b>einmal pro Jahr</b> angeboten &ndash; Termine fr&uuml;hzeitig einplanen. Sobald die Termine vom Landesverband bekannt gegeben wurden, werden sie in der Ortsebene ver&ouml;ffentlicht.</span>
+  </div>
+
+  <div class="hinweis">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span><b>Dokumente &amp; Vorlagen</b> (F&auml;higkeitsnachweise, Checklisten, Formular &auml;rztliche Bescheinigung): <a href="LINK-ZUR-CLOUD-HIER-EINFUEGEN" style="color:var(--gruen);font-weight:600;">BW-ZA-Cloud &ouml;ffnen</a> &middot; Passwort: <b>PASSWORT-HIER</b> &middot; Pfad: <b>/PFAD/HIER</b></span>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num">0</div>
+      <div><h2>Voraussetzungen</h2><span class="sub">Bevor es losgeht</span></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Pflicht</span>
+          <span class="card-title"><span class="t">Anwartschaft &amp; Gesundheit</span><span class="meta">Mindestalter &amp; &auml;rztliche Eignung</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li>Mindestalter <b>16 Jahre</b> (Bergwacht-Anw&auml;rter)</li>
+            <li>Erf&uuml;llung der gesundheitlichen Voraussetzungen f&uuml;r Basisausbildung &amp; Grundlagenpr&uuml;fung</li>
+            <li>&Auml;rztliche Untersuchung der Einsatzf&auml;higkeit inkl. Impfberatung (Schutzimpfungen freiwillig)</li>
+            <li>Als Anw&auml;rter l&auml;uft eine <b>Probezeit</b> bis zur bestandenen Grundlagenpr&uuml;fung</li>
+            <li>Die Anwartschaft dauert im Regelfall <b>zwei Jahre</b>; danach k&ouml;nnen die Fachpr&uuml;fungen abgelegt werden</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num">1</div>
+      <div><h2>Einstieg &amp; Basis</h2><span class="sub">Erste Hilfe und technische Grundausbildung in der Ortsebene</span></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Erste Hilfe</span>
+          <span class="card-title"><span class="t">Erste-Hilfe-Kurs</span><span class="meta">9 UE &middot; vor Beginn der Basisausbildung</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li>Erste-Hilfe-Kurs mit <b>9 Unterrichtseinheiten</b></li>
+            <li>H&ouml;herwertige Ausbildungen in Erster Hilfe / Notfallmedizin oder die aktive Teilnahme am Rettungsdienst werden anerkannt</li>
+            <li>Der Nachweis darf zum Zeitpunkt der Vorlage <b>nicht &auml;lter als 3 Jahre</b> sein</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag ort">Ortsebene</span>
+          <span class="card-title"><span class="t">Basisausbildung</span><span class="meta">Grundlegende praktische F&auml;higkeiten &middot; Abnahme in der BW ZA</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Theoretische Grundlagen</h4>
+          <ul>
+            <li>Alpine Gefahren (Steinschlag, Totholz, Gewitter)</li>
+            <li>Ausr&uuml;stungskunde &ndash; Basiswissen pers&ouml;nliche Schutzausr&uuml;stung (PSA)</li>
+          </ul>
+          <h4>Knoten</h4>
+          <ul><li>Sackstich, Achter, Mastwurf, Halbmastwurf, Ankerstich, Prusik</li></ul>
+          <h4>Sicherungs- &amp; Bewegungstechnik</h4>
+          <ul>
+            <li>Sichern und Ablassen eines Kletterers im Toprope</li>
+            <li>Abseilen: Selbstsicherung (&bdquo;Nie ungesichert!&ldquo;), verlustfreies Einh&auml;ngen des Abseilger&auml;ts (Tuber), Selbstsicherung beim Abseilen, Seilkommandos, Sicherung der Seilenden</li>
+            <li>Begehen von Fixseilen / Seilgel&auml;ndern (Auf- &amp; Abstieg)</li>
+            <li>Sicheres Begehen von steilem Wald-/Blockgel&auml;nde (bis UIAA I)</li>
+          </ul>
+          <div class="info-row">
+            <span class="pill">Abnahme: <b>Techn. Leiter Bergrettung Sommer + Bergwachtleiter</b></span>
+            <span class="pill">Dokumentation: <b>Checkliste Basisausbildung</b></span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num za">ZA</div>
+      <div><h2 class="za">Zertifizierung Zollernalb</h2><span class="sub">Eigener Zusatzweg der BW Zollernalb &ndash; nach der Basisausbildung</span></div>
+    </div>
+    <div class="banner za">
+      <div class="bh"><span class="tag za">ZA</span><strong>Aktuell ausschlie&szlig;lich ein Konzept der Bergwacht Zollernalb</strong></div>
+      <p>Die (Re-)Zertifizierung erg&auml;nzt den verbindlichen APO-Weg und sichert den Einsatzstand. <b>Anw&auml;rter m&uuml;ssen sie vor dem Eintritt in die Alarmgruppe bestehen</b> &ndash; zusammen mit dem SAN-Helfer. <b>Fachpr&uuml;fungen d&uuml;rfen nur nach bestandener Zertifizierung abgelegt werden</b> (Ausnahme: Naturschutz).</p>
+    </div>
+    <div class="cards grid-2">
+      <div class="card za">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag za">Regeln</span>
+          <span class="card-title"><span class="t">Wer, wann &amp; G&uuml;ltigkeit</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li><b>Anw&auml;rter</b> (seit 01.01.2023): Zertifizierung + SAN-Helfer vor Eintritt in die Alarmgruppe</li>
+            <li><b>Aktive Einsatzkr&auml;fte</b> (seit 01.01.2025): j&auml;hrliche Rezertifizierung &ndash; Nichtbestehen f&uuml;hrt zum Austritt aus der Alarmgruppe</li>
+            <li>G&uuml;ltig f&uuml;r das gesamte folgende Kalenderjahr (Pr&uuml;fung bis sp&auml;testens 31.12.)</li>
+            <li>Zwischen zwei Pr&uuml;fungen mind. 4 Monate &middot; Wiederholung einer Teilpr&uuml;fung nach 4 Wochen</li>
+            <li>Gepr&uuml;ft durch techn. Leiter (o. Stellvertreter) + eine f&auml;hige Person der BW ZA</li>
+          </ul>
+          <div class="info-row">
+            <span class="pill">Bewertung je Aufgabe: <b>Gut 6 / i.O. 3 / n.i.O. 0 Pkt.</b></span>
+            <span class="pill warn">Eine <b>n.i.O.</b> = Teilbereich nicht bestanden</span>
+          </div>
+        </div></div>
+      </div>
+      <div class="card za">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag za">Inhalte</span>
+          <span class="card-title"><span class="t">Die 4 Teilbereiche</span><span class="meta">Einzeln pr&uuml;f- und wiederholbar</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>1 &middot; Technische Rettung Sommer</h4>
+          <ul>
+            <li>Planm&auml;&szlig;ige Rettung (Standplatz, Trage ablassen, Umbau, Aufziehen)</li>
+            <li>Gebirgstrage (richten, positionieren, Radeinbau), Gel&auml;nderseil, Abseilen</li>
+            <li>Knoten (Seilendknoten, festes Auge, Klemmknoten, HMS+verst&auml;rkt, Schleifknoten/ATC, Mastwurf, Partner-Check)</li>
+            <li>PSAgA: Aussonderung &amp; Pr&uuml;fung von Helm, Textil, Metall, Karabiner, Seil</li>
+            <li>Bonus: Ausgleichs-/Blockverankerung, ID/RIG, 1:3 Flaschenzug, Seilverl&auml;ngerung, Stafette</li>
+          </ul>
+          <h4>2 &middot; SAN &ndash; Umlagerung &amp; Reanimation</h4>
+          <ul><li>Achsengerechtes, zustandsorientiertes Umlagern &middot; Reanimation</li></ul>
+          <h4>3 &middot; Information &amp; Kommunikation (IuK)</h4>
+          <ul><li>Navigation (BW-Tablet, Routing WhatsApp-Standort/UTMREF), Funkger&auml;te (MRT/HRT, Kan&auml;le, Truppst&auml;rke), Divera (Geofence, Status, Freitext)</li></ul>
+          <h4>4 &middot; Fahrzeugkunde</h4>
+          <ul><li>Schneeketten (aufziehen, Vmax), Abschleppen &amp; &Uuml;berbr&uuml;cken vorbereiten</li></ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num">3</div>
+      <div><h2>Aufbaumodule</h2><span class="sub">K&ouml;nnen parallel absolviert werden</span></div>
+    </div>
+    <div class="parallel-label">&#9656; parallel &#9666;</div>
+    <div class="cards grid-3">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Landesebene</span>
+          <span class="card-title"><span class="t">Grundlagenpr&uuml;fung</span><span class="meta">Theorie + Konditionstest</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Theorie</h4>
+          <ul>
+            <li>Naturschutz (Grundlagen, Artenschutz, Kletterregelungen)</li>
+            <li>Orientierung &ndash; Karte, Kompass, H&ouml;henmesser, Tourenplanung</li>
+            <li>Alpine Gefahren, Lawinen- &amp; Wetterkunde</li>
+            <li>Luftrettung (Landeplatz, Verhalten am Hubschrauber)</li>
+          </ul>
+          <h4>Konditionstest</h4>
+          <ul><li>ca. <b>2 Stunden</b>, Tempo <b>400 hm/h bzw. 5 km/h</b> (bzw. vergleichbar im Gel&auml;nde der Schw&auml;bischen Alb)</li></ul>
+          <h4>Mitzubringen</h4>
+          <ul><li>&Auml;rztl. Bescheinigung (max. 2 J., Formularversion <b>2022 oder neuer</b> &ndash; bei &auml;lterer Version zus&auml;tzlich der Impfpass als Masern-Nachweis)</li><li>EH-Nachweis (max. 3 J.) &middot; Nachweis Basisausbildung</li></ul>
+          <div class="info-row"><span class="pill warn">&#9201; Gilt nur <b>3 Jahre</b> &ndash; bis zur bestandenen Zulassung (Phase 4)</span><span class="pill jahr">nur 1&times; j&auml;hrlich</span></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag querschnitt">Funk</span>
+          <span class="card-title"><span class="t">Sprechfunkausbildung</span><span class="meta">Grundkurs 16 UE</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li>Kann jederzeit absolviert werden &ndash; die Basisausbildung ist <b>keine</b> Voraussetzung</li>
+            <li>Pflicht f&uuml;r den Betrieb von BOS-Funkger&auml;ten (analog &amp; digital)</li>
+            <li>Inhalte: rechtliche &amp; organisatorische Grundlagen, Durchf&uuml;hrung des Sprechfunks, nonverbale Kommunikation (Status/Text), Ger&auml;tebedienung, Funkpraxis</li>
+            <li><b>Voraussetzung f&uuml;r die Zulassung in allen drei Fachrichtungen</b> &ndash; der Nachweis muss sp&auml;testens dann vorliegen</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag querschnitt">Medizin</span>
+          <span class="card-title"><span class="t">SAN-/Notfallmedizin-Ausbildung</span><span class="meta">Vorbereitung &ndash; Pr&uuml;fung folgt in Phase 5</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li>Eigenstudium &uuml;ber Wissensbox &amp; Leitfaden Notfallmedizin (E-Learning Teil 1+2, Zertifikate)</li>
+            <li>Medizinische Grundlagen in der Ortsebene &rarr; <b>F&auml;higkeitsnachweis Notfallmedizin</b></li>
+            <li>Aktive Teilnahme im Rettungsdienst unter Anleitung</li>
+          </ul>
+          <div class="info-row"><span class="pill">E-Learning &amp; F&auml;higkeitsnachweis: <b>max. 6 Monate alt</b> zum Lehrgang NFM</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num">4</div>
+      <div><h2>Zulassung zur Fachrichtung</h2><span class="sub">Eignungstest Sommer / Winter bzw. praktische Pr&uuml;fung Naturschutz</span></div>
+    </div>
+    <div class="banner gate">
+      <div class="bh"><strong>Schl&uuml;sselschritt</strong></div>
+      <p>Mit bestandener Zulassung darf an der <b>Fachausbildung</b> teilgenommen und zur <b>Notfallmedizin-Pr&uuml;fung</b> zugelassen werden. Au&szlig;erdem ist die <b>Grundlagenpr&uuml;fung damit dauerhaft gesichert</b> &ndash; vorher gilt sie nur 3 Jahre und m&uuml;sste sonst wiederholt werden.</p>
+    </div>
+    <div class="cards grid-3">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Sommer</span>
+          <span class="card-title"><span class="t">Eignungstest Sommer</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Seil- &amp; Sicherungstechnik</h4>
+          <ul>
+            <li>8 ausgew&auml;hlte Knoten (gelegt &amp; gesteckt)</li>
+            <li>Standplatzbau mit mobilen Fixpunkten und am Felskopf</li>
+            <li>Abseilen mit Selbstsicherung &amp; Seilkommandos, Umlenkung f&auml;deln</li>
+          </ul>
+          <h4>Gehen &amp; Klettern</h4>
+          <ul>
+            <li>Gel&auml;ndeg&auml;ngigkeit (steiles Gras, Kar, Schrofen)</li>
+            <li>Vorstieg im <b>V. Schwierigkeitsgrad</b></li>
+            <li>Begehen von Fixseilen (Auf- &amp; Abstieg)</li>
+          </ul>
+          <div class="info-row">
+            <span class="pill">Voraussetzung: <b>Basisausbildung/Grundlagenpr&uuml;fung + Sprechfunkausbildung</b></span>
+            <span class="pill">Berg-/Skif&uuml;hrer etc. &rarr; erlassen</span><span class="pill jahr">nur 1&times; j&auml;hrlich</span>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Winter</span>
+          <span class="card-title"><span class="t">Eignungstest Winter</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Ski-/Snowboardtechnik (Piste)</h4>
+          <ul>
+            <li>Schulschw&uuml;nge (Ski: Pflugbogen, Bergstemme / Snowboard: Seitrutschen, Kurvenfahren)</li>
+            <li>Freies Fahren mit FIS-Regeln, situativ hohe Steuerqualit&auml;t</li>
+          </ul>
+          <h4>Freies Skigel&auml;nde</h4>
+          <ul><li>Bewegen im alpinen, winterlichen, ungesicherten Gel&auml;nde</li></ul>
+          <div class="info-row">
+            <span class="pill">Voraussetzung: <b>Grundlagenpr&uuml;fung + F&auml;higkeitsnachweis Grundlagen Winter + Sprechfunkausbildung</b></span>
+            <span class="pill warn">Eignungstest &amp; Pr&uuml;fung mit <b>gleichem Schneesportger&auml;t</b></span><span class="pill jahr">nur 1&times; j&auml;hrlich</span>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Natur</span>
+          <span class="card-title"><span class="t">Naturschutz</span><span class="meta">kein separater Eignungstest</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <ul>
+            <li>Voraussetzung: Grundlagenpr&uuml;fung + <b>Ausbildungsnachweis Naturschutz</b> (Ortsebene) + Sprechfunkausbildung</li>
+            <li>Hier gibt es <b>keinen eigenen Eignungstest</b> &ndash; die praktische Pr&uuml;fung Naturschutz &uuml;bernimmt die Rolle der Zulassung (Phase 5)</li>
+            <li>Kann auch von <b>Minderj&auml;hrigen</b> abgelegt werden</li>
+          </ul>
+          <div class="info-row"><span class="pill jahr">nur 1&times; j&auml;hrlich</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num">5</div>
+      <div><h2>Fachpr&uuml;fung &amp; Notfallmedizin-Pr&uuml;fung</h2><span class="sub">Die beiden Bausteine f&uuml;r den Status der aktiven Einsatzkraft</span></div>
+    </div>
+    <div class="cards grid-3">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Sommer</span>
+          <span class="card-title"><span class="t">Pr&uuml;fung Bergrettung Sommer</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Organisierte Bergrettung</h4>
+          <ul><li>Gebirgstrage, Dreipunkt-/Blockverankerung, Rettung nach oben &amp; unten, Patient umlagern</li></ul>
+          <h4>Behelfsm&auml;&szlig;ige Bergrettung</h4>
+          <ul><li>Gest&uuml;rzten nach oben, Zwei-Mann-Methode nach unten, Ein-Mann-Bergetechnik, Seilverl&auml;ngerung mit Last&uuml;bertragung, Seilsitz / Biwaksackschleife</li></ul>
+          <h4>Theorie</h4>
+          <ul><li>30 ausgew&auml;hlte Fragen</li></ul>
+          <h4>+ Luftrettung</h4>
+          <ul><li>Grundausbildung/Pr&uuml;fung Luftrettung (ZSA Bad T&ouml;lz): Einweisen, Ein-/Aussteigen im Schwebeflug, Kommunikation, Rettungswinde</li></ul>
+          <div class="info-row"><span class="pill">Voraussetzung: Eignungstest Sommer + aktive RD-Teilnahme</span><span class="pill jahr">nur 1&times; j&auml;hrlich</span></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Winter</span>
+          <span class="card-title"><span class="t">Pr&uuml;fung Bergrettung Winter</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Patiententransport mit Akja</h4>
+          <ul><li>Akja-Transport auf der Piste, Hubschrauberabtransport vorbereiten</li><li>Akja-Versorgung: Material, situative Lagerung, sicherer Abtransport, Teamarbeit &amp; F&uuml;hrung</li></ul>
+          <h4>Lawinen-Versch&uuml;ttetensuche</h4>
+          <ul><li>VS-Ger&auml;t bei Mehrfachversch&uuml;ttung orten &amp; sondieren &ndash; <b>max. 7 Minuten</b></li></ul>
+          <h4>Theorie</h4>
+          <ul><li>30 ausgew&auml;hlte Fragen</li></ul>
+          <div class="info-row"><span class="pill">Voraussetzung: Eignungstest Winter + aktive RD-Teilnahme</span><span class="pill jahr">nur 1&times; j&auml;hrlich</span></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag land">Natur</span>
+          <span class="card-title"><span class="t">Pr&uuml;fung Naturschutz</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Praktische Pr&uuml;fung</h4>
+          <ul>
+            <li>Ausarbeitung &amp; Pr&auml;sentation eines Themas (Naturschutztagung)</li>
+            <li>Teilnahme an einer Naturschutzexkursion, m&uuml;ndliche Abfrage heimischer Arten</li>
+          </ul>
+          <h4>Schriftliche Pr&uuml;fung</h4>
+          <ul><li>Gebiets-, Fach- &amp; Rechtskenntnisse, gesch&uuml;tzte Tiere/Pflanzen, Geologie Baden-W&uuml;rttembergs</li></ul>
+          <div class="info-row"><span class="pill jahr">nur 1&times; j&auml;hrlich</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:12px;">
+      <div class="card">
+        <button class="card-btn" onclick="toggle(this)">
+          <span class="tag querschnitt">Medizin</span>
+          <span class="card-title"><span class="t">Notfallmedizin-Pr&uuml;fung (Lehrgang Teil 1 + Pr&uuml;fung Teil 2)</span><span class="meta">Zwingend f&uuml;r den Status aktive Einsatzkraft</span></span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="card-body"><div class="card-body-inner">
+          <h4>Zulassung</h4>
+          <ul>
+            <li>Eignungstest Sommer/Winter <i>oder</i> praktische Pr&uuml;fung Naturschutz bestanden</li>
+            <li>Aktive RD-Teilnahme + E-Learning-Zertifikate &amp; F&auml;higkeitsnachweis (max. 6 Monate alt)</li>
+          </ul>
+          <h4>Lehrg&auml;nge &amp; Termine</h4>
+          <ul>
+            <li><b>August:</b> Lehrgang Notfallmedizin inkl. Pr&uuml;fungslehrgang (Teil 1 Ausbildung + Teil 2 Pr&uuml;fung)</li>
+            <li><b>Herbst:</b> separater Pr&uuml;fungslehrgang f&uuml;r alle, die bereits eine anerkannte Ausbildung mitbringen &ndash; der Lehrgang Teil 1 entf&auml;llt bei San-/Rettungsdienstausbildung (mind. 55 UE), f&uuml;r &Auml;rzte sowie Pflegekr&auml;fte</li>
+          </ul>
+          <h4>Pr&uuml;fung Teil 2</h4>
+          <ul>
+            <li>Basisreanimation &amp; Reanimation mit AED, Assistenz des Notarztes</li>
+            <li>Fallbeispiele im Gel&auml;nde: internistisch sowie chirurgisch/thermisch (mind. eine lebensbedrohliche Verletzung)</li>
+            <li>Theorie: 50 ausgew&auml;hlte Fragen</li>
+          </ul>
+          <div class="info-row"><span class="pill jahr">nur 1&times; j&auml;hrlich (Landesebene)</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="ziel">
+    <div class="badge">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 4 1 5.5L12 20l-5 2.3 1-5.5-4-4L10.6 7z"/></svg>
+    </div>
+    <div class="ztext">
+      <h2 class="serif">Aktive Einsatzkraft</h2>
+      <p>Erst mit dem Erhalt der <b>ersten Fachpr&uuml;fung</b> (Sommer, Winter oder Naturschutz) <b>in Verbindung mit der bestandenen Pr&uuml;fung Notfallmedizin</b> wird das <b>gro&szlig;e Dienstabzeichen</b> der DRK Bergwacht W&uuml;rttemberg verliehen und der Status der aktiven Einsatzkraft erlangt.</p>
+    </div>
+  </div>
+
+  <div class="flow"><span class="flow-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+
+  <div class="phase" style="margin-bottom:0;">
+    <div class="rhs">
+      <div class="bh">
+        <div class="icn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M7 7l5-4 5 4M5 11h14l-2 8H7z"/><path d="M9 11v8M15 11v8"/></svg></div>
+        <div>
+          <span class="tag rhs">Aufbauqualifikation</span>
+          <h3>Rettungsspezialist Hubschrauber (RSH)</h3>
+        </div>
+      </div>
+      <p>Wer alle drei Fachpr&uuml;fungen (Bergrettung Sommer, Bergrettung Winter und Naturschutz) seit mindestens zwei Jahren besitzt, kann sich f&uuml;r die Ausbildung zum Rettungsspezialisten Hubschrauber (RSH) qualifizieren.</p>
+      <span class="req">Voraussetzung: alle drei Fachpr&uuml;fungen seit &ge; 2 Jahren</span>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <b>Quellen:</b> Ausbildungs- und Pr&uuml;fungsordnung der DRK Bergwacht W&uuml;rttemberg (Stand 05/2019) &middot; Checkliste Basisausbildung &middot; Pr&uuml;fungsordnung (Re-)Zertifizierung Bergwacht Zollernalb (Stand 02/2023).<br>
+    Diese &Uuml;bersicht dient der schnellen Orientierung. Verbindlich sind stets die offiziellen Ordnungen und die jeweils aktuellen Pr&uuml;fungsbl&auml;tter des Landesverbandes.
+  </div>
+
+</div>
+<script>
+  function toggle(btn){
+    var card = btn.closest('.card');
+    var body = card.querySelector('.card-body');
+    if(card.classList.contains('open')){
+      body.style.maxHeight = null;
+      card.classList.remove('open');
+    } else {
+      card.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+  // Bei Groessenaenderung (Rotation / Resize) offene Karten neu berechnen
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){
+      document.querySelectorAll('.card.open .card-body').forEach(function(b){
+        b.style.maxHeight = b.scrollHeight + 'px';
+      });
+    }, 120);
+  });
+</script>
+</body>
+</html>
